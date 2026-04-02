@@ -6,13 +6,15 @@
       (keypress)="onKeyPress($event)"
       placeholder="Type your message..."
       class="text-input"
+      [class.listening]="isListening"
     />
     <div class="buttons-group">
       <button
         class="icon-button mic-button"
+        [class.listening]="isListening"
         (click)="onMicClick()"
-        title="Voice input"
-        aria-label="Start voice recording"
+        [title]="isListening ? 'Stop recording' : 'Voice input'"
+        [attr.aria-label]="isListening ? 'Stop voice recording' : 'Start voice recording'"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
