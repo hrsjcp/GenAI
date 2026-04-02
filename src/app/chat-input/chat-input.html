@@ -1,0 +1,50 @@
+<div class="chat-input-container">
+  <div class="input-wrapper">
+    <input
+      type="text"
+      [(ngModel)]="message"
+      (keypress)="onKeyPress($event)"
+      placeholder="Type your message..."
+      class="text-input"
+    />
+    <div class="buttons-group">
+      <button
+        class="icon-button mic-button"
+        (click)="onMicClick()"
+        title="Voice input"
+        aria-label="Start voice recording"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          height="20"
+          viewBox="0 -960 960 960"
+          width="20"
+          fill="currentColor"
+        >
+          <path
+            d="M480-280q-58 0-99-41t-41-99v-160q0-58 41-99t99-41q58 0 99 41t41 99v160q0 58-41 99t-99 41Zm0 160q-54 0-99.5-24.5T306-210q-27 23-63.5 31.5T172-170v-80q30 0 55-17t37-43q25 21 54 32.5t62 11.5q75 0 127.5-52.5T560-440h40v-160h-40v-40h-40v40h-80v-40h-40v40h-40v160h40q0 58 41 99t99 41Zm-40-320h80v-160h-80v160Zm160 320v-120h-80v120h-240v-83l-80-80v263h400Z"
+          />
+        </svg>
+      </button>
+      <button
+        class="icon-button send-button"
+        (click)="onSend()"
+        [disabled]="!message.trim()"
+        title="Send message"
+        aria-label="Send message"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          height="20"
+          viewBox="0 -960 960 960"
+          width="20"
+          fill="currentColor"
+        >
+          <path
+            d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Zm0 0v-400 400Z"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
