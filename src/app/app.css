@@ -13,6 +13,16 @@ body {
   font-family: Arial, sans-serif;
 }
 
+.main-content {
+  padding-top: 4rem;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
 app-chat-input {
   z-index: 1;
   position: relative;
@@ -29,4 +39,17 @@ body::before {
   background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 100%);
   backdrop-filter: blur(20px);
   z-index: 0;
+}
+
+/* Responsive adjustments for main content */
+@media (max-width: 768px) {
+  .main-content {
+    padding-top: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding-top: 3.25rem;
+  }
 }
