@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Output, OnDestroy, NgZone, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { NgIf, NgFor } from '@angular/common';
 
 // Declare SpeechRecognition API for TypeScript
 interface IWindow extends Window {
@@ -22,7 +21,7 @@ export interface ChatMessage {
 
 @Component({
   selector: 'app-chat-input',
-  imports: [FormsModule, NgIf, NgFor],
+  imports: [FormsModule],
   templateUrl: './chat-input.html',
   styleUrl: './chat-input.css'
 })
@@ -98,9 +97,16 @@ export class ChatInput implements OnDestroy {
   onSend() {
     if (this.message.trim()) {
       const messageText = this.message.trim();
+      
+      // Emit message immediately to show in upper box
+      this.sendMessage.emit(messageText);
+      
+      // Clear input immediately
+      this.message = '';
+      
       this.isLoading = true;
       
-      // Add user message to chat
+      // Add user message to local chat
       this.messages.push({
         text: messageText,
         sender: 'user',
@@ -109,8 +115,6 @@ export class ChatInput implements OnDestroy {
       
       this.http.post('/api/v1/generate-text', { message: messageText }).subscribe({
         next: (response: any) => {
-          this.sendMessage.emit(messageText);
-          this.message = '';
           this.isLoading = false;
           
           // Add assistant response to chat if available

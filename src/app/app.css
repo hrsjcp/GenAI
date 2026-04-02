@@ -1,55 +1,11 @@
-body {
-  margin: 0;
-  padding: 0;
-  height: 100vh;
-  width: 100vw;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><defs><linearGradient id="g"><stop stop-color="%23667" offset="0"/><stop stop-color="%23223" offset="1"/></linearGradient></defs><rect width="1" height="1" fill="url(%23g)"/></svg>');
-  background-size: cover;
-  background-position: center;
-  backdrop-filter: blur(20px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: Arial, sans-serif;
-}
-
 .main-content {
-  padding-top: 4rem;
-  height: 100vh;
-  width: 100vw;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
+  min-height: calc(100vh - 70px);
+  width: 100%;
+  padding-top: 70px;
+  box-sizing: border-box;
 }
 
-app-chat-input {
-  z-index: 1;
-  position: relative;
-}
-
-/* Optional: Add a subtle gradient for depth */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 100%);
-  backdrop-filter: blur(20px);
-  z-index: 0;
-}
-
-/* Responsive adjustments for main content */
-@media (max-width: 768px) {
-  .main-content {
-    padding-top: 3.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .main-content {
-    padding-top: 3.25rem;
-  }
+/* Ensure router-outlet content takes full height */
+.main-content > * {
+  min-height: calc(100vh - 70px);
 }
